@@ -148,8 +148,10 @@ jobs:
 
       - name: Code coverage
         if: runner.os == 'Windows'
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         run: |
-          covr::codecov()
+          covr::codecov(token = Sys.getenv("CODECOV_TOKEN"))
         shell: Rscript {0}
 
       - name: Notify on failure
